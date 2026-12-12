@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to `io.github.bruno0416:motion` are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - not released yet
+
+First standalone version, extracted from the application that originally hosted it. The public API
+is identical to the code it was extracted from (verified against the committed
+`library/api/motion.api`).
+
+### Added
+
+- Standalone Gradle build: `:motion` (library, `library/`), `:playground`, `:benchmarks`.
+- Committed public ABI dump and `:motion:apiCheck` / `:motion:apiDump`.
+- Dependency locking for every variant classpath.
+- Playground demos: container transform, animated tabs (pager and segmented control), predictive
+  back completion counter; test tags for the smoke test and benchmarks.
+- Macrobenchmarks (frame timing) for hero, shared transition, selection, predictive back, shimmer
+  and multiple simultaneous animations. Not run yet: no numbers.
+- JVM unit tests for the predictive back preview maths, the delayed/absent gesture progress
+  fallback decision, the shimmer sweep and reduced-motion substitution.
+- CI and release workflows (suspended behind `CI_ENABLED`), local `scripts/preflight.sh`.
+
+### Changed
+
+- KDoc of the image hero (`MotionTransitions.wallpaperHero()`, `MotionTokens.Transition.WallpaperHero`)
+  and of `MotionTokens` no longer refers to the original application; names are unchanged for binary
+  compatibility.
+- Internal refactor without behaviour change: the predictive back preview, the shimmer offset and the
+  gesture progress fallback decision moved into internal pure helpers so they can be unit-tested.
+
+### Removed
+
+- The playground no longer depends on any icon library.
