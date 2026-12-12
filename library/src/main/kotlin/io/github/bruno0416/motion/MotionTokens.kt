@@ -44,6 +44,12 @@ public object MotionTokens {
 
         /** 200 ms: corner and colour morph of a menu item (hover, press, selection; [Easing.MenuStandard]). */
         public const val MenuItemMorph: Int = 200
+
+        /**
+         * 200 ms: the movement of an element leaving the screen ([MotionRole.Exit], with
+         * [Easing.EmphasizedAccelerate]). Exits are shorter than entrances.
+         */
+        public const val Exit: Int = 200
     }
 
     /** Durations in milliseconds used instead of [Duration] when reduced motion is on. */
@@ -169,6 +175,42 @@ public object MotionTokens {
 
         /** Damping ratio of a disclosure indicator turning back to its closed position (critically damped). */
         public const val DisclosureCloseDamping: Float = 1.0f
+
+        /** Stiffness of the press role's spatial spring ([MotionRole.Press]): settles in about 105 ms. */
+        public const val PressStiffness: Float = 4000f
+
+        /** Damping ratio of the press role's spatial spring (critically damped: a press never bounces). */
+        public const val PressDamping: Float = 1.0f
+
+        /** Stiffness of the press role's effects spring (critically damped, about 110 ms). */
+        public const val PressEffectsStiffness: Float = 3800f
+
+        /** Stiffness of the spatial role's spring ([MotionRole.Spatial]): settles in about 275 ms. */
+        public const val SpatialStiffness: Float = 500f
+
+        /** Damping ratio of the spatial role's spring: a barely visible overshoot (under 1 %). */
+        public const val SpatialDamping: Float = 0.85f
+
+        /** Stiffness of the emphasized role's spatial spring ([MotionRole.Emphasized]): about 340 ms. */
+        public const val EmphasizedStiffness: Float = 350f
+
+        /** Damping ratio of the emphasized role's spatial spring (overshoot about 1.5 %). */
+        public const val EmphasizedDamping: Float = 0.8f
+
+        /** Stiffness of the emphasized role's effects spring (critically damped, about 235 ms). */
+        public const val EmphasizedEffectsStiffness: Float = 800f
+
+        /** Stiffness of the playful role's spatial spring ([MotionRole.Playful]). */
+        public const val PlayfulStiffness: Float = 500f
+
+        /** Damping ratio of the playful role's spatial spring: the most visible overshoot (about 4.6 %). */
+        public const val PlayfulDamping: Float = 0.7f
+
+        /** Stiffness of the gesture role's settle spring ([MotionRole.Gesture]): about 220 ms. */
+        public const val GestureStiffness: Float = 800f
+
+        /** Damping ratio of the gesture role's settle spring (overshoot under 1 %). */
+        public const val GestureDamping: Float = 0.85f
     }
 
     /** Easing curves (Material 3 motion). */

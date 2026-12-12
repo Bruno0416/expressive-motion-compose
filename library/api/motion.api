@@ -17,10 +17,12 @@ public final class io/github/bruno0416/motion/AnchoredRevealState {
 public final class io/github/bruno0416/motion/ComponentsKt {
 	public static final fun AnimatedSelection (ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Landroidx/compose/ui/Alignment;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ExpandCollapse (ZLandroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ExpandCollapse (ZLio/github/bruno0416/motion/MotionRole;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun SkeletonCrossfade (ZLkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun animateEffect (FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
 	public static final fun animateProgress (FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
 	public static final fun animateShape--orJrPs (FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/shape/RoundedCornerShape;
+	public static final fun animateShape-kHDZbjc (FLio/github/bruno0416/motion/MotionRole;Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/RoundedCornerShape;
 }
 
 public final class io/github/bruno0416/motion/FeedbackKt {
@@ -86,6 +88,7 @@ public final class io/github/bruno0416/motion/ListsKt {
 	public static final fun motionItem (Landroidx/compose/foundation/lazy/LazyItemScope;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
 	public static final fun motionItem (Landroidx/compose/foundation/lazy/grid/LazyGridItemScope;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
 	public static final fun rememberItemMotion (Landroidx/compose/runtime/Composer;I)Lio/github/bruno0416/motion/ItemMotion;
+	public static final fun rememberItemMotion (Lio/github/bruno0416/motion/MotionRole;Landroidx/compose/runtime/Composer;I)Lio/github/bruno0416/motion/ItemMotion;
 	public static final fun staggerReveal (Landroidx/compose/ui/Modifier;IIZILandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
 }
 
@@ -94,6 +97,7 @@ public final class io/github/bruno0416/motion/MotionDefaults {
 	public static final field INSTANCE Lio/github/bruno0416/motion/MotionDefaults;
 	public final fun getItemPlacementSpec ()Landroidx/compose/animation/core/FiniteAnimationSpec;
 	public final fun itemMotion (Z)Lio/github/bruno0416/motion/ItemMotion;
+	public final fun itemMotion (ZLio/github/bruno0416/motion/MotionRole;)Lio/github/bruno0416/motion/ItemMotion;
 	public final fun itemPlacementSpec (Z)Landroidx/compose/animation/core/FiniteAnimationSpec;
 }
 
@@ -130,6 +134,45 @@ public final class io/github/bruno0416/motion/MotionPreset : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/bruno0416/motion/MotionPreset;
 	public static fun values ()[Lio/github/bruno0416/motion/MotionPreset;
+}
+
+public final class io/github/bruno0416/motion/MotionRole : java/lang/Enum {
+	public static final field Emphasized Lio/github/bruno0416/motion/MotionRole;
+	public static final field Enter Lio/github/bruno0416/motion/MotionRole;
+	public static final field Exit Lio/github/bruno0416/motion/MotionRole;
+	public static final field Gesture Lio/github/bruno0416/motion/MotionRole;
+	public static final field Playful Lio/github/bruno0416/motion/MotionRole;
+	public static final field Press Lio/github/bruno0416/motion/MotionRole;
+	public static final field Selection Lio/github/bruno0416/motion/MotionRole;
+	public static final field Spatial Lio/github/bruno0416/motion/MotionRole;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/bruno0416/motion/MotionRole;
+	public static fun values ()[Lio/github/bruno0416/motion/MotionRole;
+}
+
+public final class io/github/bruno0416/motion/MotionRoleSpec {
+	public static final field $stable I
+	public static final field Companion Lio/github/bruno0416/motion/MotionRoleSpec$Companion;
+	public final fun effects ()Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public final fun getEffectsDurationMillis ()Ljava/lang/Integer;
+	public final fun getEffectsStiffness ()Ljava/lang/Float;
+	public final fun getReducedMotion ()Z
+	public final fun getRole ()Lio/github/bruno0416/motion/MotionRole;
+	public final fun getSpatialDampingRatio ()Ljava/lang/Float;
+	public final fun getSpatialDurationMillis ()Ljava/lang/Integer;
+	public final fun getSpatialOvershoots ()Z
+	public final fun getSpatialStiffness ()Ljava/lang/Float;
+	public final fun spatial (Ljava/lang/Object;)Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public static synthetic fun spatial$default (Lio/github/bruno0416/motion/MotionRoleSpec;Ljava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/FiniteAnimationSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionRoleSpec$Companion {
+	public final fun of (Lio/github/bruno0416/motion/MotionRole;Z)Lio/github/bruno0416/motion/MotionRoleSpec;
+	public static synthetic fun of$default (Lio/github/bruno0416/motion/MotionRoleSpec$Companion;Lio/github/bruno0416/motion/MotionRole;ZILjava/lang/Object;)Lio/github/bruno0416/motion/MotionRoleSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionRolesKt {
+	public static final fun rememberMotionRole (Lio/github/bruno0416/motion/MotionRole;Landroidx/compose/runtime/Composer;I)Lio/github/bruno0416/motion/MotionRoleSpec;
 }
 
 public final class io/github/bruno0416/motion/MotionScheme {
@@ -183,6 +226,7 @@ public final class io/github/bruno0416/motion/MotionTokens {
 
 public final class io/github/bruno0416/motion/MotionTokens$Duration {
 	public static final field $stable I
+	public static final field Exit I
 	public static final field Extended I
 	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Duration;
 	public static final field Instant I
@@ -236,17 +280,29 @@ public final class io/github/bruno0416/motion/MotionTokens$Spring {
 	public static final field DisclosureCloseStiffness F
 	public static final field DisclosureOpenDamping F
 	public static final field DisclosureOpenStiffness F
+	public static final field EmphasizedDamping F
+	public static final field EmphasizedEffectsStiffness F
+	public static final field EmphasizedStiffness F
 	public static final field ExpressiveDamping F
 	public static final field ExpressiveStiffness F
 	public static final field GentleDamping F
 	public static final field GentleStiffness F
+	public static final field GestureDamping F
+	public static final field GestureStiffness F
 	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Spring;
+	public static final field PlayfulDamping F
+	public static final field PlayfulStiffness F
+	public static final field PressDamping F
+	public static final field PressEffectsStiffness F
+	public static final field PressStiffness F
 	public static final field ReducedDamping F
 	public static final field ReducedMinStiffness F
 	public static final field ResponsiveDamping F
 	public static final field ResponsiveStiffness F
 	public static final field SnappyDamping F
 	public static final field SnappyStiffness F
+	public static final field SpatialDamping F
+	public static final field SpatialStiffness F
 }
 
 public final class io/github/bruno0416/motion/MotionTokens$Transition {
