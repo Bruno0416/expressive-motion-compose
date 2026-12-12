@@ -1,0 +1,122 @@
+# Manual release build of the library (docs/release.md).
+#
+# Builds the release AAR, a SHA256SUMS file and version metadata, uploads them as workflow
+# artifacts and, only when asked, creates a DRAFT GitHub release with them. It never publishes a
+# release, never pushes a tag and never publishes to Maven Central or any other repository.
+#
+# Gated by the repository variable CI_ENABLED like every other workflow (docs/reenable-ci.md).
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: SemVer version to release (must equal VERSION_NAME in gradle.properties), e.g. 0.1.0
+        required: true
+        type: string
+      draft-release:
+        description: Also create a DRAFT GitHub release with the artifacts
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build release artifacts
+    if: vars.CI_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the version
+        id: version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          [[ "$VERSION" =~ $semver ]] || { echo "::error::'$VERSION' is not a SemVer 2.0.0 version"; exit 1; }
+          declared="$(sed -n 's/^VERSION_NAME=//p' gradle.properties)"
+          [ "$VERSION" = "$declared" ] || { echo "::error::input $VERSION != VERSION_NAME $declared in gradle.properties"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+      - name: Verify (unit tests, lint, ABI, locks) and build the release AAR
+        run: >-
+          ./gradlew resolveAllDependencies :motion:testDebugUnitTest :motion:lintDebug
+          :motion:apiCheck :motion:assembleRelease
+      - name: Collect artifacts, checksums and metadata
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out"
+          cp library/build/outputs/aar/motion-release.aar "$out/motion-$VERSION.aar"
+          cp library/api/motion.api "$out/motion-$VERSION.api"
+          {
+            echo "group=$(sed -n 's/^GROUP=//p' gradle.properties)"
+            echo "artifact=motion"
+            echo "version=$VERSION"
+            echo "commit=$GITHUB_SHA"
+            echo "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$out/version.properties"
+          (cd "$out" && sha256sum "motion-$VERSION.aar" "motion-$VERSION.api" version.properties > SHA256SUMS)
+          cat "$out/SHA256SUMS"
+          echo "RELEASE_DIR=$out" >> "$GITHUB_ENV"
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: motion-${{ steps.version.outputs.version }}
+          path: ${{ env.RELEASE_DIR }}
+          if-no-files-found: error
+          retention-days: 30
+
+  draft-release:
+    name: Draft GitHub release
+    needs: build
+    if: vars.CI_ENABLED == 'true' && inputs.draft-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # creating a draft release; nothing is published
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: motion-${{ needs.build.outputs.version }}
+          path: ${{ runner.temp }}/release
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          DIR: ${{ runner.temp }}/release
+        run: |
+          set -euo pipefail
+          gh release create "v$VERSION" "$DIR"/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft \
+            --target "$GITHUB_SHA" \
+            --title "motion $VERSION" \
+            --notes "Draft built from $GITHUB_SHA. Review CHANGELOG.md and the checksums before publishing by hand."
