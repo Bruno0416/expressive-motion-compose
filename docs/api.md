@@ -88,6 +88,11 @@ Tokens:
 | springs (damping ratio) | 0.9 / 0.9 / 0.75 / 1.0 | all 1.0 |
 | hero phases (audit) | outgoing 150 ms, then incoming 200 ms | n/a |
 | predictive back | scale 0.9, corner 28 dp | kept (it follows the finger) |
+| menu panel open / close (`Duration.MenuOpen` / `MenuClose`, `Easing.MenuEnter` / `MenuExit`) | 300 / 250 ms | 100 ms fade (`ReducedDuration.MenuFade`) |
+| menu clip reveal open / close (`Duration.MenuRevealOpen` / `MenuRevealClose`, `Easing.MenuStandard`) | 240 / 200 ms | none (snaps) |
+| menu content fade (`Transition.MenuContentFadeFraction`) | first 35 % of the open / close | 100 ms fade |
+| menu item corner and colour morph (`Duration.MenuItemMorph`, `Easing.MenuStandard`) | 200 ms | caller's choice |
+| disclosure indicator springs (`Spring.Disclosure*`) | open 650 / 0.94, close 420 / 1.0 | snaps |
 
 ## Shared transitions
 
@@ -158,6 +163,8 @@ crossfade. Z axis pops draw the leaving screen on top (`targetContentZIndex = -1
 | `MotionDefaults.itemPlacementSpec`, `rememberItemMotion()`, `LazyItemScope.motionItem()` | `animateItem` presets for lists and grids. |
 | `MotionStagger.delayMillis`, `Modifier.staggerReveal` | Last item starts after 160 ms; fades in 150 ms; interruptible. |
 | `ShimmerHost`, `Modifier.shimmer`, `SkeletonCrossfade` | See performance notes. |
+| `rememberAnchoredReveal(expanded)`, `Modifier.anchoredReveal(state, fromTop, clipShape)` | Menu / dropdown / popover panel: eased opacity, scale 0.8 to 1 from the anchor edge, clip reveal from the anchor side, early content fade (`state.contentAlpha`). Keep the popup composed while `state.isVisible`. Interruptible; a 100 ms fade when reduced. |
+| `animateDisclosureRotation(expanded)` | Chevron 0 to 180 degrees, asymmetric springs; snaps when reduced. |
 
 List items:
 

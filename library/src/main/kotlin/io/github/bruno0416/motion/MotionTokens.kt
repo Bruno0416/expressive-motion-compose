@@ -26,6 +26,24 @@ public object MotionTokens {
 
         /** 600 ms: the longest permitted single transition. */
         public const val Extended: Int = 600
+
+        /**
+         * 300 ms: an anchored menu panel opening (opacity and scale, with [Easing.MenuEnter]).
+         * See [rememberAnchoredReveal].
+         */
+        public const val MenuOpen: Int = 300
+
+        /** 250 ms: an anchored menu panel closing (opacity and scale, with [Easing.MenuExit]). */
+        public const val MenuClose: Int = 250
+
+        /** 240 ms: the clip reveal of an opening menu panel, from its anchor side ([Easing.MenuStandard]). */
+        public const val MenuRevealOpen: Int = 240
+
+        /** 200 ms: the clip reveal of a closing menu panel, back toward its anchor ([Easing.MenuStandard]). */
+        public const val MenuRevealClose: Int = 200
+
+        /** 200 ms: corner and colour morph of a menu item (hover, press, selection; [Easing.MenuStandard]). */
+        public const val MenuItemMorph: Int = 200
     }
 
     /** Durations in milliseconds used instead of [Duration] when reduced motion is on. */
@@ -44,6 +62,12 @@ public object MotionTokens {
 
         /** Reduced counterpart of [Duration.Extended] (200 ms). */
         public const val Extended: Int = 200
+
+        /**
+         * Reduced counterpart of the menu panel durations ([Duration.MenuOpen], [Duration.MenuClose]):
+         * a short fade, without scale or clip reveal (100 ms).
+         */
+        public const val MenuFade: Int = 100
     }
 
     /** Nominal durations (milliseconds) of the named, multi-element transitions. */
@@ -94,6 +118,12 @@ public object MotionTokens {
 
         /** Second phase of a chained hero transition: the incoming content fades in (K1 to K2). */
         public const val HeroPhaseTwo: Int = 200
+
+        /**
+         * Fraction of a menu panel's open (or close) duration during which its content fades in (or
+         * out): the items appear early on open and are gone early on close.
+         */
+        public const val MenuContentFadeFraction: Float = 0.35f
     }
 
     /** Spring parameters (stiffness and damping ratio). */
@@ -127,6 +157,18 @@ public object MotionTokens {
 
         /** Damping ratio every spring uses when reduced motion is on: no overshoot. */
         public const val ReducedDamping: Float = 1.0f
+
+        /** Stiffness of a disclosure indicator (chevron) turning to its open position. */
+        public const val DisclosureOpenStiffness: Float = 650f
+
+        /** Damping ratio of a disclosure indicator turning to its open position (barely underdamped). */
+        public const val DisclosureOpenDamping: Float = 0.94f
+
+        /** Stiffness of a disclosure indicator turning back to its closed position. */
+        public const val DisclosureCloseStiffness: Float = 420f
+
+        /** Damping ratio of a disclosure indicator turning back to its closed position (critically damped). */
+        public const val DisclosureCloseDamping: Float = 1.0f
     }
 
     /** Easing curves (Material 3 motion). */
@@ -148,6 +190,21 @@ public object MotionTokens {
 
         /** For large elements leaving the screen. */
         public val EmphasizedAccelerate: androidx.compose.animation.core.Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+
+        /**
+         * A menu panel opening: a fast start that settles softly. Its output stays within 0..1, so an
+         * opacity driven by it never overshoots.
+         */
+        public val MenuEnter: androidx.compose.animation.core.Easing = CubicBezierEasing(0.12f, 0.75f, 0.12f, 1f)
+
+        /** A menu panel closing: a slow start that accelerates away. Output within 0..1. */
+        public val MenuExit: androidx.compose.animation.core.Easing = CubicBezierEasing(0.62f, 0f, 0.96f, 0.25f)
+
+        /**
+         * Changes that stay inside an open menu (the clip reveal, item corners and colours): a
+         * symmetric, pronounced ease-in-out. Output within 0..1.
+         */
+        public val MenuStandard: androidx.compose.animation.core.Easing = CubicBezierEasing(0.72f, 0f, 0.17f, 1f)
     }
 
     /** Scale factors used by the interaction helpers. */
@@ -160,6 +217,9 @@ public object MotionTokens {
 
         /** Scale of the screen while the predictive back gesture is fully progressed. */
         public const val PredictiveBack: Float = 0.9f
+
+        /** Scale of a menu panel when fully closed; it grows to 1 from its anchor edge as it opens. */
+        public const val MenuCollapsed: Float = 0.8f
     }
 
     /** Corner radius, in dp, of the screen while the predictive back gesture is fully progressed. */

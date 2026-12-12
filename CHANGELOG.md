@@ -6,6 +6,18 @@ All notable changes to `io.github.bruno0416:motion` are documented here. The for
 
 ## [Unreleased]
 
+### Added
+
+- Anchored menu motion: `rememberAnchoredReveal` / `AnchoredRevealState` and `Modifier.anchoredReveal`
+  (eased opacity, scale 0.8 to 1 from the anchor edge, clip reveal from the anchor side, early content
+  fade; interruptible; a short fade under reduced motion) and `animateDisclosureRotation` (chevron
+  spring, asymmetric open/close, snaps under reduced motion).
+- Tokens: `Easing.MenuEnter` / `MenuExit` / `MenuStandard`, `Duration.MenuOpen` / `MenuClose` /
+  `MenuRevealOpen` / `MenuRevealClose` / `MenuItemMorph`, `ReducedDuration.MenuFade`,
+  `Transition.MenuContentFadeFraction`, `Spring.Disclosure*`, `Scale.MenuCollapsed`.
+- JVM unit tests for the anchored reveal maths (curves stay within 0..1, the anchor edge stays fixed
+  while scaling, interrupted animations keep their pace, reduced motion).
+
 ## [0.1.0] - not released yet
 
 First standalone version, extracted from the application that originally hosted it. The public API

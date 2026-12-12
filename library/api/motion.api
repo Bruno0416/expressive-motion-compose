@@ -1,3 +1,19 @@
+public final class io/github/bruno0416/motion/AnchoredRevealKt {
+	public static final fun anchoredReveal (Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/AnchoredRevealState;ZLandroidx/compose/ui/graphics/Shape;F)Landroidx/compose/ui/Modifier;
+	public static synthetic fun anchoredReveal$default (Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/AnchoredRevealState;ZLandroidx/compose/ui/graphics/Shape;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun animateDisclosureRotation (ZFLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+	public static final fun rememberAnchoredReveal (ZLandroidx/compose/runtime/Composer;I)Lio/github/bruno0416/motion/AnchoredRevealState;
+}
+
+public final class io/github/bruno0416/motion/AnchoredRevealState {
+	public static final field $stable I
+	public final fun getContentAlpha ()F
+	public final fun getProgress ()F
+	public final fun getReducedMotion ()Z
+	public final fun getReveal ()F
+	public final fun isVisible ()Z
+}
+
 public final class io/github/bruno0416/motion/ComponentsKt {
 	public static final fun AnimatedSelection (ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Landroidx/compose/ui/Alignment;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ExpandCollapse (ZLandroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
@@ -172,6 +188,11 @@ public final class io/github/bruno0416/motion/MotionTokens$Duration {
 	public static final field Instant I
 	public static final field Long I
 	public static final field Medium I
+	public static final field MenuClose I
+	public static final field MenuItemMorph I
+	public static final field MenuOpen I
+	public static final field MenuRevealClose I
+	public static final field MenuRevealOpen I
 	public static final field Short I
 }
 
@@ -181,6 +202,9 @@ public final class io/github/bruno0416/motion/MotionTokens$Easing {
 	public final fun getEmphasized ()Landroidx/compose/animation/core/Easing;
 	public final fun getEmphasizedAccelerate ()Landroidx/compose/animation/core/Easing;
 	public final fun getEmphasizedDecelerate ()Landroidx/compose/animation/core/Easing;
+	public final fun getMenuEnter ()Landroidx/compose/animation/core/Easing;
+	public final fun getMenuExit ()Landroidx/compose/animation/core/Easing;
+	public final fun getMenuStandard ()Landroidx/compose/animation/core/Easing;
 	public final fun getStandard ()Landroidx/compose/animation/core/Easing;
 	public final fun getStandardAccelerate ()Landroidx/compose/animation/core/Easing;
 	public final fun getStandardDecelerate ()Landroidx/compose/animation/core/Easing;
@@ -193,12 +217,14 @@ public final class io/github/bruno0416/motion/MotionTokens$ReducedDuration {
 	public static final field Instant I
 	public static final field Long I
 	public static final field Medium I
+	public static final field MenuFade I
 	public static final field Short I
 }
 
 public final class io/github/bruno0416/motion/MotionTokens$Scale {
 	public static final field $stable I
 	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Scale;
+	public static final field MenuCollapsed F
 	public static final field Pop F
 	public static final field PredictiveBack F
 	public static final field Pressed F
@@ -206,6 +232,10 @@ public final class io/github/bruno0416/motion/MotionTokens$Scale {
 
 public final class io/github/bruno0416/motion/MotionTokens$Spring {
 	public static final field $stable I
+	public static final field DisclosureCloseDamping F
+	public static final field DisclosureCloseStiffness F
+	public static final field DisclosureOpenDamping F
+	public static final field DisclosureOpenStiffness F
 	public static final field ExpressiveDamping F
 	public static final field ExpressiveStiffness F
 	public static final field GentleDamping F
@@ -228,6 +258,7 @@ public final class io/github/bruno0416/motion/MotionTokens$Transition {
 	public static final field HeroPhaseOne I
 	public static final field HeroPhaseTwo I
 	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Transition;
+	public static final field MenuContentFadeFraction F
 	public static final field ReducedHero I
 	public static final field SearchHeroClose I
 	public static final field SearchHeroOpen I
