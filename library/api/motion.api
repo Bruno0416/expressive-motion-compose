@@ -1,0 +1,354 @@
+public final class io/github/bruno0416/motion/ComponentsKt {
+	public static final fun AnimatedSelection (ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Landroidx/compose/ui/Alignment;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ExpandCollapse (ZLandroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SkeletonCrossfade (ZLkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/bruno0416/motion/MotionPreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun animateEffect (FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+	public static final fun animateProgress (FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+	public static final fun animateShape--orJrPs (FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/shape/RoundedCornerShape;
+}
+
+public final class io/github/bruno0416/motion/FeedbackKt {
+	public static final fun popOnChange (Landroidx/compose/ui/Modifier;Ljava/lang/Object;FLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+	public static final fun pressFeedback (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FLio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+	public static final fun pressFeedback (Landroidx/compose/ui/Modifier;ZFLio/github/bruno0416/motion/MotionPreset;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/bruno0416/motion/FlightFrame {
+	public static final field $stable I
+	public final fun getAlpha ()F
+	public final fun getClipRect ()Landroidx/compose/ui/geometry/Rect;
+	public final fun getCornerRadius ()F
+	public final fun getScale ()F
+	public final fun getTranslation-F1C5BW0 ()J
+	public final fun toRoot-Uv8p0NA (Landroidx/compose/ui/geometry/Rect;J)Landroidx/compose/ui/geometry/Rect;
+}
+
+public final class io/github/bruno0416/motion/HeroKt {
+	public static final fun MotionSharedLayout (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ProvideHeroVisibility (Landroidx/compose/animation/AnimatedVisibilityScope;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun getLocalHeroVisibilityScope ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalSharedTransitionScope ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun heroBounds-xfWV6H8 (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lio/github/bruno0416/motion/HeroSpec;FFLandroidx/compose/animation/SharedTransitionScope$ResizeMode;Landroidx/compose/animation/SharedTransitionScope;Landroidx/compose/animation/AnimatedVisibilityScope;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+	public static final fun heroElement-YlGCr2M (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lio/github/bruno0416/motion/HeroSpec;FFLandroidx/compose/animation/SharedTransitionScope;Landroidx/compose/animation/AnimatedVisibilityScope;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/bruno0416/motion/HeroParameters {
+	public static final field $stable I
+	public final fun getBoundsTransform ()Landroidx/compose/animation/BoundsTransform;
+	public final fun getCornerMillis ()I
+	public final fun getCrossfade ()Z
+	public final fun getDamping ()F
+	public final fun getEnter ()Landroidx/compose/animation/EnterTransition;
+	public final fun getEnterDelayMillis ()I
+	public final fun getEnterDurationMillis ()I
+	public final fun getExit ()Landroidx/compose/animation/ExitTransition;
+	public final fun getExitDurationMillis ()I
+	public final fun getStiffness ()F
+}
+
+public final class io/github/bruno0416/motion/HeroSpec {
+	public static final field $stable I
+	public fun <init> (IIFFLandroidx/compose/animation/SharedTransitionScope$ResizeMode;F)V
+	public synthetic fun <init> (IIFFLandroidx/compose/animation/SharedTransitionScope$ResizeMode;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCloseMillis ()I
+	public final fun getDamping ()F
+	public final fun getOpenMillis ()I
+	public final fun getResizeMode ()Landroidx/compose/animation/SharedTransitionScope$ResizeMode;
+	public final fun getStiffness ()F
+	public final fun getZIndexInOverlay ()F
+	public final fun resolve (Z)Lio/github/bruno0416/motion/HeroParameters;
+}
+
+public final class io/github/bruno0416/motion/ItemMotion {
+	public static final field $stable I
+	public final fun getFadeIn ()Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public final fun getFadeOut ()Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public final fun getPlacement ()Landroidx/compose/animation/core/FiniteAnimationSpec;
+}
+
+public final class io/github/bruno0416/motion/ListsKt {
+	public static final fun motionItem (Landroidx/compose/foundation/lazy/LazyItemScope;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun motionItem (Landroidx/compose/foundation/lazy/grid/LazyGridItemScope;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun rememberItemMotion (Landroidx/compose/runtime/Composer;I)Lio/github/bruno0416/motion/ItemMotion;
+	public static final fun staggerReveal (Landroidx/compose/ui/Modifier;IIZILandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/bruno0416/motion/MotionDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionDefaults;
+	public final fun getItemPlacementSpec ()Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public final fun itemMotion (Z)Lio/github/bruno0416/motion/ItemMotion;
+	public final fun itemPlacementSpec (Z)Landroidx/compose/animation/core/FiniteAnimationSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionNavigation {
+	public static final field $stable I
+	public static final field AxisDistanceFraction F
+	public static final field FadeThroughScale F
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionNavigation;
+	public static final field IncomingFadeMillis I
+	public static final field OutgoingFadeMillis I
+	public static final field ZAxisScale F
+	public final fun fadeThrough (Z)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun fadeThrough$default (Lio/github/bruno0416/motion/MotionNavigation;ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+	public final fun predictivePop (Z)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun predictivePop$default (Lio/github/bruno0416/motion/MotionNavigation;ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+	public final fun sharedAxis (Lio/github/bruno0416/motion/SharedAxis;ZZ)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun sharedAxis$default (Lio/github/bruno0416/motion/MotionNavigation;Lio/github/bruno0416/motion/SharedAxis;ZZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+	public final fun sharedAxisX (ZZ)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun sharedAxisX$default (Lio/github/bruno0416/motion/MotionNavigation;ZZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+	public final fun sharedAxisY (ZZ)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun sharedAxisY$default (Lio/github/bruno0416/motion/MotionNavigation;ZZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+	public final fun sharedAxisZ (ZZ)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun sharedAxisZ$default (Lio/github/bruno0416/motion/MotionNavigation;ZZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+}
+
+public final class io/github/bruno0416/motion/MotionPreset : java/lang/Enum {
+	public static final field Emphasized Lio/github/bruno0416/motion/MotionPreset;
+	public static final field Expressive Lio/github/bruno0416/motion/MotionPreset;
+	public static final field Gentle Lio/github/bruno0416/motion/MotionPreset;
+	public static final field Smooth Lio/github/bruno0416/motion/MotionPreset;
+	public static final field Snappy Lio/github/bruno0416/motion/MotionPreset;
+	public static final field Standard Lio/github/bruno0416/motion/MotionPreset;
+	public static final field Subtle Lio/github/bruno0416/motion/MotionPreset;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/bruno0416/motion/MotionPreset;
+	public static fun values ()[Lio/github/bruno0416/motion/MotionPreset;
+}
+
+public final class io/github/bruno0416/motion/MotionScheme {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lio/github/bruno0416/motion/MotionPreset;)V
+	public synthetic fun <init> (Lio/github/bruno0416/motion/MotionPreset;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultPreset ()Lio/github/bruno0416/motion/MotionPreset;
+	public fun hashCode ()I
+	public final fun spec (Lio/github/bruno0416/motion/MotionPreset;Z)Lio/github/bruno0416/motion/MotionSpec;
+	public static synthetic fun spec$default (Lio/github/bruno0416/motion/MotionScheme;Lio/github/bruno0416/motion/MotionPreset;ZILjava/lang/Object;)Lio/github/bruno0416/motion/MotionSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionSpec {
+	public static final field $stable I
+	public static final field Companion Lio/github/bruno0416/motion/MotionSpec$Companion;
+	public final fun effects ()Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public final fun getEffectsDurationMillis ()I
+	public final fun getPreset ()Lio/github/bruno0416/motion/MotionPreset;
+	public final fun getReducedMotion ()Z
+	public final fun getSpatialDamping ()Ljava/lang/Float;
+	public final fun getSpatialDurationMillis ()Ljava/lang/Integer;
+	public final fun getSpatialStiffness ()Ljava/lang/Float;
+	public final fun spatial (Ljava/lang/Object;)Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public static synthetic fun spatial$default (Lio/github/bruno0416/motion/MotionSpec;Ljava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/FiniteAnimationSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionSpec$Companion {
+	public final fun of (Lio/github/bruno0416/motion/MotionPreset;Z)Lio/github/bruno0416/motion/MotionSpec;
+	public static synthetic fun of$default (Lio/github/bruno0416/motion/MotionSpec$Companion;Lio/github/bruno0416/motion/MotionPreset;ZILjava/lang/Object;)Lio/github/bruno0416/motion/MotionSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionSpecKt {
+	public static final fun getLocalMotion ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun rememberMotionSpec (Lio/github/bruno0416/motion/MotionPreset;Landroidx/compose/runtime/Composer;II)Lio/github/bruno0416/motion/MotionSpec;
+}
+
+public final class io/github/bruno0416/motion/MotionStagger {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionStagger;
+	public final fun delayMillis (IIIZ)I
+	public static synthetic fun delayMillis$default (Lio/github/bruno0416/motion/MotionStagger;IIIZILjava/lang/Object;)I
+}
+
+public final class io/github/bruno0416/motion/MotionTokens {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens;
+	public static final field PredictiveBackCornerDp F
+}
+
+public final class io/github/bruno0416/motion/MotionTokens$Duration {
+	public static final field $stable I
+	public static final field Extended I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Duration;
+	public static final field Instant I
+	public static final field Long I
+	public static final field Medium I
+	public static final field Short I
+}
+
+public final class io/github/bruno0416/motion/MotionTokens$Easing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Easing;
+	public final fun getEmphasized ()Landroidx/compose/animation/core/Easing;
+	public final fun getEmphasizedAccelerate ()Landroidx/compose/animation/core/Easing;
+	public final fun getEmphasizedDecelerate ()Landroidx/compose/animation/core/Easing;
+	public final fun getStandard ()Landroidx/compose/animation/core/Easing;
+	public final fun getStandardAccelerate ()Landroidx/compose/animation/core/Easing;
+	public final fun getStandardDecelerate ()Landroidx/compose/animation/core/Easing;
+}
+
+public final class io/github/bruno0416/motion/MotionTokens$ReducedDuration {
+	public static final field $stable I
+	public static final field Extended I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$ReducedDuration;
+	public static final field Instant I
+	public static final field Long I
+	public static final field Medium I
+	public static final field Short I
+}
+
+public final class io/github/bruno0416/motion/MotionTokens$Scale {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Scale;
+	public static final field Pop F
+	public static final field PredictiveBack F
+	public static final field Pressed F
+}
+
+public final class io/github/bruno0416/motion/MotionTokens$Spring {
+	public static final field $stable I
+	public static final field ExpressiveDamping F
+	public static final field ExpressiveStiffness F
+	public static final field GentleDamping F
+	public static final field GentleStiffness F
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Spring;
+	public static final field ReducedDamping F
+	public static final field ReducedMinStiffness F
+	public static final field ResponsiveDamping F
+	public static final field ResponsiveStiffness F
+	public static final field SnappyDamping F
+	public static final field SnappyStiffness F
+}
+
+public final class io/github/bruno0416/motion/MotionTokens$Transition {
+	public static final field $stable I
+	public static final field ContentStagger I
+	public static final field GesturePeek I
+	public static final field GesturePeekProgress F
+	public static final field GestureProgressTimeout I
+	public static final field HeroPhaseOne I
+	public static final field HeroPhaseTwo I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTokens$Transition;
+	public static final field ReducedHero I
+	public static final field SearchHeroClose I
+	public static final field SearchHeroOpen I
+	public static final field ShimmerCycle I
+	public static final field ViewerFlight I
+	public static final field WallpaperHero I
+}
+
+public final class io/github/bruno0416/motion/MotionTransitions {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/MotionTransitions;
+	public final fun collectionHero ()Lio/github/bruno0416/motion/HeroSpec;
+	public final fun containerHero ()Lio/github/bruno0416/motion/HeroSpec;
+	public final fun searchHero ()Lio/github/bruno0416/motion/HeroSpec;
+	public final fun wallpaperHero ()Lio/github/bruno0416/motion/HeroSpec;
+}
+
+public final class io/github/bruno0416/motion/PredictiveBackKt {
+	public static final fun PredictiveBackScale (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun predictiveBackScale-eqLRuRQ (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;FF)Landroidx/compose/ui/Modifier;
+	public static synthetic fun predictiveBackScale-eqLRuRQ$default (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;FFILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/bruno0416/motion/ReducedMotionKt {
+	public static final fun getLocalReducedMotion ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun isReducedMotion (Landroidx/compose/runtime/Composer;I)Z
+	public static final fun isReducedMotionScale (F)Z
+	public static final fun readReducedMotion (Landroid/content/Context;)Z
+	public static final fun rememberReducedMotion (Landroidx/compose/runtime/Composer;I)Z
+}
+
+public final class io/github/bruno0416/motion/SelectionMotion {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/SelectionMotion;
+	public static final field IndicatorStretch F
+	public final fun indicatorSpec (Z)Landroidx/compose/animation/core/AnimationSpec;
+	public final fun position (IFI)F
+	public final fun settleSpec (Z)Landroidx/compose/animation/core/AnimationSpec;
+	public final fun span (FIFLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/bruno0416/motion/SelectionSpan;
+	public final fun stretch (Z)F
+	public final fun weight (FI)F
+}
+
+public final class io/github/bruno0416/motion/SelectionMotionKt {
+	public static final fun animateSelectionPosition (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+	public static final fun animateToPageExactly (Landroidx/compose/foundation/pager/PagerState;ILandroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun rememberSelectionSettleSpec (Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/AnimationSpec;
+	public static final fun selectionPosition (Landroidx/compose/foundation/pager/PagerState;)F
+}
+
+public final class io/github/bruno0416/motion/SelectionSpan {
+	public static final field $stable I
+	public fun <init> (FF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun copy (FF)Lio/github/bruno0416/motion/SelectionSpan;
+	public static synthetic fun copy$default (Lio/github/bruno0416/motion/SelectionSpan;FFILjava/lang/Object;)Lio/github/bruno0416/motion/SelectionSpan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()F
+	public final fun getStart ()F
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/bruno0416/motion/SharedAxis : java/lang/Enum {
+	public static final field X Lio/github/bruno0416/motion/SharedAxis;
+	public static final field Y Lio/github/bruno0416/motion/SharedAxis;
+	public static final field Z Lio/github/bruno0416/motion/SharedAxis;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/bruno0416/motion/SharedAxis;
+	public static fun values ()[Lio/github/bruno0416/motion/SharedAxis;
+}
+
+public final class io/github/bruno0416/motion/SharedImageFlightKt {
+	public static final fun getLocalSharedImageRegistry ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun rememberViewerTransitionProgress (Landroidx/compose/animation/AnimatedVisibilityScope;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lio/github/bruno0416/motion/ViewerTransitionProgress;
+	public static final fun sharedImageAnchor (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun sharedImageFlight-WH-ejsw (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;FZLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/bruno0416/motion/SharedImageFlightMath {
+	public static final field $stable I
+	public static final field FallbackScale F
+	public static final field INSTANCE Lio/github/bruno0416/motion/SharedImageFlightMath;
+	public final fun crossfade (F)Lio/github/bruno0416/motion/FlightFrame;
+	public final fun frame-0mBilkg (Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/geometry/Rect;FFJ)Lio/github/bruno0416/motion/FlightFrame;
+	public static synthetic fun frame-0mBilkg$default (Lio/github/bruno0416/motion/SharedImageFlightMath;Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/geometry/Rect;FFJILjava/lang/Object;)Lio/github/bruno0416/motion/FlightFrame;
+}
+
+public final class io/github/bruno0416/motion/SharedImageRegistry {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun boundsOf (Ljava/lang/Object;)Landroidx/compose/ui/geometry/Rect;
+	public final fun getInFlight ()Ljava/lang/Object;
+	public final fun setInFlight (Ljava/lang/Object;)V
+}
+
+public final class io/github/bruno0416/motion/ShimmerClock {
+	public static final field $stable I
+	public final fun getRunning ()Z
+}
+
+public final class io/github/bruno0416/motion/ShimmerKt {
+	public static final fun ShimmerHost (ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalShimmerClock ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun shimmer-sW7UJKQ (Landroidx/compose/ui/Modifier;JZFLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/bruno0416/motion/ViewerProgressMath {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/bruno0416/motion/ViewerProgressMath;
+	public final fun afterRelease (FFF)F
+	public static synthetic fun afterRelease$default (Lio/github/bruno0416/motion/ViewerProgressMath;FFFILjava/lang/Object;)F
+	public final fun handoff (FF)F
+}
+
+public final class io/github/bruno0416/motion/ViewerTransitionProgress {
+	public static final field $stable I
+	public final fun getGestureDriven ()Z
+	public final fun getLinear ()F
+	public final fun getValue ()F
+}
+

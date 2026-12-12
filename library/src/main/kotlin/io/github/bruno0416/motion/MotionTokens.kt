@@ -1,0 +1,165 @@
+package io.github.bruno0416.motion
+
+import androidx.compose.animation.core.CubicBezierEasing
+
+/**
+ * Raw motion values of the design system. Every duration, easing and spring used by the library comes
+ * from here; call sites never hard-code numbers.
+ *
+ * The values mirror the approved motion specification (Figma variables, section "Motion"). Each
+ * duration has a *reduced* counterpart used when reduced motion is on (see [rememberReducedMotion]).
+ */
+public object MotionTokens {
+
+    /** Generic durations in milliseconds. */
+    public object Duration {
+        /** 50 ms: instantaneous feedback. */
+        public const val Instant: Int = 50
+
+        /** 150 ms: small, local changes. */
+        public const val Short: Int = 150
+
+        /** 300 ms: default for most transitions. */
+        public const val Medium: Int = 300
+
+        /** 450 ms: large, emphasised transitions. */
+        public const val Long: Int = 450
+
+        /** 600 ms: the longest permitted single transition. */
+        public const val Extended: Int = 600
+    }
+
+    /** Durations in milliseconds used instead of [Duration] when reduced motion is on. */
+    public object ReducedDuration {
+        /** Reduced counterpart of [Duration.Instant] (0 ms). */
+        public const val Instant: Int = 0
+
+        /** Reduced counterpart of [Duration.Short] (100 ms). */
+        public const val Short: Int = 100
+
+        /** Reduced counterpart of [Duration.Medium] (150 ms). */
+        public const val Medium: Int = 150
+
+        /** Reduced counterpart of [Duration.Long] (200 ms). */
+        public const val Long: Int = 200
+
+        /** Reduced counterpart of [Duration.Extended] (200 ms). */
+        public const val Extended: Int = 200
+    }
+
+    /** Nominal durations (milliseconds) of the named, multi-element transitions. */
+    public object Transition {
+        /** Search bar growing into the search screen. */
+        public const val SearchHeroOpen: Int = 350
+
+        /** Search screen collapsing back into the search bar. */
+        public const val SearchHeroClose: Int = 300
+
+        /** Wallpaper thumbnail growing into the fullscreen viewer, and back. */
+        public const val WallpaperHero: Int = 400
+
+        /**
+         * The viewer's single-surface flight between a grid tile and the fullscreen viewer
+         * (`SharedImageFlight`): a programmatic open or close, and the remainder after a predictive
+         * back gesture is released (which takes the matching fraction of it).
+         */
+        public const val ViewerFlight: Int = 300
+
+        /**
+         * How long a held back gesture may report no progress before the flight assumes the
+         * platform will not deliver any (some system gesture handlers only report start, cancel
+         * and commit) and plays [GesturePeek] instead.
+         */
+        public const val GestureProgressTimeout: Int = 100
+
+        /** Duration of the peek toward the target when a back gesture reports no progress. */
+        public const val GesturePeek: Int = 140
+
+        /** Progress the peek reaches: a clear preview of the way back, well short of committing. */
+        public const val GesturePeekProgress: Float = 0.33f
+
+        /** Total budget of a content reveal stagger. */
+        public const val ContentStagger: Int = 160
+
+        /** One full sweep of the skeleton shimmer. */
+        public const val ShimmerCycle: Int = 1400
+
+        /** Duration of every hero transition when reduced motion is on (they become crossfades). */
+        public const val ReducedHero: Int = 150
+
+        /** First phase of a chained hero transition: the outgoing content fades (K0 to K1). */
+        public const val HeroPhaseOne: Int = 150
+
+        /** Second phase of a chained hero transition: the incoming content fades in (K1 to K2). */
+        public const val HeroPhaseTwo: Int = 200
+    }
+
+    /** Spring parameters (stiffness and damping ratio). */
+    public object Spring {
+        /** Stiffness of the responsive spring. */
+        public const val ResponsiveStiffness: Float = 1400f
+
+        /** Damping ratio of the responsive spring. */
+        public const val ResponsiveDamping: Float = 0.9f
+
+        /** Stiffness of the gentle spring. */
+        public const val GentleStiffness: Float = 380f
+
+        /** Damping ratio of the gentle spring. */
+        public const val GentleDamping: Float = 0.9f
+
+        /** Stiffness of the expressive spring. */
+        public const val ExpressiveStiffness: Float = 700f
+
+        /** Damping ratio of the expressive spring (the only one with a visible overshoot). */
+        public const val ExpressiveDamping: Float = 0.75f
+
+        /** Stiffness of the snappy spring. */
+        public const val SnappyStiffness: Float = 1600f
+
+        /** Damping ratio of the snappy spring (critically damped). */
+        public const val SnappyDamping: Float = 1.0f
+
+        /** Lowest stiffness a spring has under reduced motion (the soft springs become 1400). */
+        public const val ReducedMinStiffness: Float = 1400f
+
+        /** Damping ratio every spring uses when reduced motion is on: no overshoot. */
+        public const val ReducedDamping: Float = 1.0f
+    }
+
+    /** Easing curves (Material 3 motion). */
+    public object Easing {
+        /** For elements that stay on screen and move or change. */
+        public val Standard: androidx.compose.animation.core.Easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)
+
+        /** For elements entering the screen. */
+        public val StandardDecelerate: androidx.compose.animation.core.Easing = CubicBezierEasing(0f, 0f, 0f, 1f)
+
+        /** For elements leaving the screen. */
+        public val StandardAccelerate: androidx.compose.animation.core.Easing = CubicBezierEasing(0.3f, 0f, 1f, 1f)
+
+        /** For large, expressive movement. */
+        public val Emphasized: androidx.compose.animation.core.Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+
+        /** For large elements entering the screen. */
+        public val EmphasizedDecelerate: androidx.compose.animation.core.Easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+
+        /** For large elements leaving the screen. */
+        public val EmphasizedAccelerate: androidx.compose.animation.core.Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+    }
+
+    /** Scale factors used by the interaction helpers. */
+    public object Scale {
+        /** Scale of a pressed control (see `pressFeedback`). */
+        public const val Pressed: Float = 0.96f
+
+        /** Peak scale of a pop (see `popOnChange`). */
+        public const val Pop: Float = 1.2f
+
+        /** Scale of the screen while the predictive back gesture is fully progressed. */
+        public const val PredictiveBack: Float = 0.9f
+    }
+
+    /** Corner radius, in dp, of the screen while the predictive back gesture is fully progressed. */
+    public const val PredictiveBackCornerDp: Float = 28f
+}

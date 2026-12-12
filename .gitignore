@@ -1,0 +1,33 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Secrets and local config: never commit
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+local.properties
+
+# Gradle and build outputs
+.gradle/
+.kotlin/
+build/
+captures/
+dist/
+out/
+
+# Python tooling
+__pycache__/
+*.pyc
+
+# Tool-local state
+.serena/
+.impeccable/
+*.log
