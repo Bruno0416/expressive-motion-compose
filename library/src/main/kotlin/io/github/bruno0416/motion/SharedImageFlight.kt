@@ -435,15 +435,12 @@ public fun rememberViewerTransitionProgress(
             // GestureProgressTimeout, peek toward the target instead; real progress arriving later
             // takes over from the value on screen. Released and returning (cancelled): spring to 0
             // from the current value and velocity. Anything else leaves the visual alone.
-            var sawProgress = false
-            var peeked = false
-            var base = 0f
+            val fallback = GestureProgressFallback()
             var peekJob: Job? = null
             fun endGesture() {
                 peekJob?.cancel()
                 peekJob = null
-                sawProgress = false
-                peeked = false
+                fallback.reset()
             }
             snapshotFlow {
                 gesture() ?: if (progress.gestureDriven && transition.targetState == EnterExitState.Visible) CancelTarget else null
@@ -456,26 +453,22 @@ public fun rememberViewerTransitionProgress(
                     }
                     else -> {
                         val p = target.coerceIn(0f, 1f)
-                        if (!sawProgress && p > 0f) {
-                            sawProgress = true
-                            peekJob?.cancel()
-                            if (peeked) base = visual.value
-                        }
-                        if (!sawProgress) {
+                        if (fallback.onProgress(p, visual.value)) peekJob?.cancel()
+                        if (!fallback.sawProgress) {
                             if (peekJob == null) {
                                 peekJob = launch {
                                     delay(MotionTokens.Transition.GestureProgressTimeout.toLong())
-                                    if (!sawProgress && gesture() != null) {
-                                        peeked = true
+                                    if (fallback.shouldPeek(gestureHeld = gesture() != null)) {
+                                        fallback.markPeeked()
                                         visual.animateTo(MotionTokens.Transition.GesturePeekProgress, peekSpec)
                                     }
                                 }
                             }
                         } else {
-                            val to = if (peeked) ViewerProgressMath.handoff(p, base) else p
+                            val to = fallback.visualTarget(p)
                             // The platform drops the progress to 0 when the finger moves back toward
                             // the edge: a jump that large returns like a cancel instead of snapping.
-                            if (abs(to - visual.value) > JumpThreshold) visual.animateTo(to, cancel) else visual.snapTo(to)
+                            if (isProgressJump(to, visual.value)) visual.animateTo(to, cancel) else visual.snapTo(to)
                         }
                     }
                 }
@@ -486,7 +479,60 @@ public fun rememberViewerTransitionProgress(
 }
 
 /** A change in gesture progress larger than this in one event is a jump, not finger movement. */
-private const val JumpThreshold: Float = 0.15f
+internal const val JumpThreshold: Float = 0.15f
+
+/** Whether moving the visual from [current] to [target] is a jump (animated) rather than finger movement (snapped). */
+internal fun isProgressJump(target: Float, current: Float): Boolean = abs(target - current) > JumpThreshold
+
+/**
+ * The pure decision state of the "held back gesture without progress" fallback, per gesture.
+ *
+ * Some system gesture handlers report start, cancel and commit but keep the progress at 0. The
+ * fallback is decided by behaviour only (never by manufacturer or OS version): while no positive
+ * progress has been seen, a timer may [markPeeked] the gesture and play a peek; once real progress
+ * arrives it takes over from the value on screen ([visualTarget] uses [ViewerProgressMath.handoff]).
+ */
+internal class GestureProgressFallback {
+    /** Whether the current gesture has reported a positive progress. */
+    var sawProgress: Boolean = false
+        private set
+
+    /** Whether the peek was played for the current gesture. */
+    var peeked: Boolean = false
+        private set
+
+    /** Visual value on screen when real progress started to arrive after a peek. */
+    private var base: Float = 0f
+
+    /** Forgets the gesture (it ended, was cancelled or committed). */
+    fun reset() {
+        sawProgress = false
+        peeked = false
+    }
+
+    /**
+     * Records a progress event ([progress] already clamped to 0..1) while [visualValue] is on
+     * screen. Returns `true` when this is the first positive progress of the gesture: the caller
+     * cancels a pending peek.
+     */
+    fun onProgress(progress: Float, visualValue: Float): Boolean {
+        if (sawProgress || progress <= 0f) return false
+        sawProgress = true
+        if (peeked) base = visualValue
+        return true
+    }
+
+    /** After the timeout: peek only if no progress arrived and the gesture is still held. */
+    fun shouldPeek(gestureHeld: Boolean): Boolean = !sawProgress && gestureHeld
+
+    /** The peek was started. */
+    fun markPeeked() {
+        peeked = true
+    }
+
+    /** Visual value for a real [progress]: the progress itself, or the handoff from the peek. */
+    fun visualTarget(progress: Float): Float = if (peeked) ViewerProgressMath.handoff(progress, base) else progress
+}
 
 /** Marker for "the gesture was cancelled": not a valid progress. */
 private const val CancelTarget: Float = -1f

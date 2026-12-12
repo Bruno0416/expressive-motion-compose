@@ -163,15 +163,18 @@ public class HeroSpec(
         }
 }
 
-/** Ready-made [HeroSpec]s for the product transitions. */
+/** Ready-made [HeroSpec]s for common transitions. */
 public object MotionTransitions {
     /** Search bar to search screen (350 ms open, 300 ms close). Container, remeasures content. */
     public fun searchHero(): HeroSpec = SearchHero
 
-    /** Wallpaper thumbnail to fullscreen viewer (400 ms). Use with [heroElement]. */
-    public fun wallpaperHero(): HeroSpec = WallpaperHero
+    /**
+     * Image thumbnail to a fullscreen view (400 ms), crop resize. Use with [heroElement]. The name is
+     * historical and kept for binary compatibility; it fits any image or media hero.
+     */
+    public fun wallpaperHero(): HeroSpec = ImageHero
 
-    /** Collection cover to collection detail (400 ms). Use with [heroBounds]. */
+    /** Card or cover to a detail header (400 ms), crop resize. Use with [heroBounds]. */
     public fun collectionHero(): HeroSpec = CollectionHero
 
     /** Generic container transform, e.g. a compact control to an expanded surface (300 ms). */
@@ -185,7 +188,7 @@ public object MotionTransitions {
         resizeMode = ResizeMode.RemeasureToBounds,
         zIndexInOverlay = 1f,
     )
-    private val WallpaperHero = HeroSpec(
+    private val ImageHero = HeroSpec(
         openMillis = MotionTokens.Transition.WallpaperHero,
         closeMillis = MotionTokens.Transition.WallpaperHero,
         stiffness = MotionTokens.Spring.GentleStiffness,
@@ -212,7 +215,7 @@ public object MotionTransitions {
 }
 
 /**
- * Shared element: the same visual (typically a wallpaper image) on two screens, animated between the
+ * Shared element: the same visual (typically an image) on two screens, animated between the
  * two bounds. Corner radius morphs from [counterpartCornerRadius] to [cornerRadius] while this side
  * becomes visible; content scaling (crop) is the caller's job through `ContentScale`.
  *
@@ -247,7 +250,7 @@ public fun Modifier.heroElement(
 }
 
 /**
- * Shared bounds: a container (search bar, collection card, compact control) whose bounds morph into
+ * Shared bounds: a container (search bar, card, compact control) whose bounds morph into
  * another container while the contents inside crossfade (container transform).
  *
  * Apply it *before* `background`/`clip`/`border` modifiers so the morphing corner radius clips them.

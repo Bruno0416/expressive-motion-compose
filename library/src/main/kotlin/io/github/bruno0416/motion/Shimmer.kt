@@ -99,7 +99,7 @@ public fun Modifier.shimmer(
     val argb = highlight.toArgb()
     val transparent = highlight.copy(alpha = 0f).toArgb()
     return drawWithCache {
-        val band = size.width * bandFraction
+        val band = ShimmerMath.bandWidth(size.width, bandFraction)
         val shader = LinearGradient(
             0f, 0f, band, 0f,
             intArrayOf(transparent, argb, transparent),
@@ -113,14 +113,26 @@ public fun Modifier.shimmer(
         val matrix = Matrix()
         val width = size.width
         val height = size.height
-        val travel = width + band
         onDrawWithContent {
             drawContent()
-            matrix.setTranslate(-band + travel * phase.value, 0f)
+            matrix.setTranslate(ShimmerMath.bandOffset(phase.value, width, band), 0f)
             shader.setLocalMatrix(matrix)
             drawIntoCanvas { it.nativeCanvas.drawRect(0f, 0f, width, height, paint) }
         }
     }
+}
+
+/** Pure geometry of the shimmer sweep (unit-tested). */
+internal object ShimmerMath {
+    /** Width of the highlight band for an element [width] wide. */
+    fun bandWidth(width: Float, bandFraction: Float): Float = width * bandFraction
+
+    /**
+     * Horizontal translation of the band at [phase] (0..1): the band starts fully before the start
+     * edge (`-band`) and ends fully past the end edge (`width`), so each cycle enters and leaves
+     * cleanly.
+     */
+    fun bandOffset(phase: Float, width: Float, band: Float): Float = -band + (width + band) * phase
 }
 
 @Composable

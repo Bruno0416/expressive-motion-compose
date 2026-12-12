@@ -6,8 +6,7 @@ import androidx.compose.animation.core.CubicBezierEasing
  * Raw motion values of the design system. Every duration, easing and spring used by the library comes
  * from here; call sites never hard-code numbers.
  *
- * The values mirror the approved motion specification (Figma variables, section "Motion"). Each
- * duration has a *reduced* counterpart used when reduced motion is on (see [rememberReducedMotion]).
+ * The values follow the Material 3 motion guidance (durations, easings, springs). Each duration has a *reduced* counterpart used when reduced motion is on (see [rememberReducedMotion]).
  */
 public object MotionTokens {
 
@@ -55,7 +54,10 @@ public object MotionTokens {
         /** Search screen collapsing back into the search bar. */
         public const val SearchHeroClose: Int = 300
 
-        /** Wallpaper thumbnail growing into the fullscreen viewer, and back. */
+        /**
+         * Image thumbnail growing into a fullscreen view, and back. The name is historical and kept for
+         * binary compatibility; it applies to any image hero.
+         */
         public const val WallpaperHero: Int = 400
 
         /**

@@ -10,7 +10,7 @@ class MotionSpecTest {
     private fun tween(spec: androidx.compose.animation.core.FiniteAnimationSpec<Float>) = spec as TweenSpec<Float>
 
     @Test
-    fun tokensEqualTheFigmaTable() {
+    fun tokensEqualTheSpecificationTable() {
         assertEquals(listOf(50, 150, 300, 450, 600), with(MotionTokens.Duration) { listOf(Instant, Short, Medium, Long, Extended) })
         assertEquals(listOf(0, 100, 150, 200, 200), with(MotionTokens.ReducedDuration) { listOf(Instant, Short, Medium, Long, Extended) })
         assertEquals(350, MotionTokens.Transition.SearchHeroOpen)
@@ -32,7 +32,7 @@ class MotionSpecTest {
     }
 
     @Test
-    fun springPresetsResolveToTheFigmaSprings() {
+    fun springPresetsResolveToTheSpecifiedSprings() {
         val expected = mapOf(
             MotionPreset.Expressive to (700f to 0.75f),
             MotionPreset.Smooth to (1400f to 0.9f),

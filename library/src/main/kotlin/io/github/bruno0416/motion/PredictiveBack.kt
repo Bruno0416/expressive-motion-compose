@@ -29,12 +29,21 @@ public fun Modifier.predictiveBackScale(
 ): Modifier = graphicsLayer {
     val p = progress().coerceIn(0f, 1f)
     if (p > 0f) {
-        val s = lerp(1f, minScale, p)
+        val s = PredictiveBackMath.scale(p, minScale)
         scaleX = s
         scaleY = s
-        shape = RoundedCornerShape(lerp(0f, maxCornerRadius.toPx(), p))
+        shape = RoundedCornerShape(PredictiveBackMath.cornerRadius(p, maxCornerRadius.toPx()))
         clip = true
     }
+}
+
+/** Pure mapping of the predictive back preview (unit-tested). Progress is clamped to 0..1. */
+internal object PredictiveBackMath {
+    /** Scale at [progress]: 1 at rest, [minScale] when the gesture is fully progressed. */
+    fun scale(progress: Float, minScale: Float): Float = lerp(1f, minScale, progress.coerceIn(0f, 1f))
+
+    /** Corner radius (px) at [progress]: 0 at rest, [maxCornerPx] when fully progressed. */
+    fun cornerRadius(progress: Float, maxCornerPx: Float): Float = lerp(0f, maxCornerPx, progress.coerceIn(0f, 1f))
 }
 
 /**

@@ -14,7 +14,7 @@ class HeroAndStaggerTest {
     }
 
     @Test
-    fun wallpaperHeroTotals400() {
+    fun imageHeroTotals400() {
         val p = MotionTransitions.wallpaperHero().resolve(false)
         assertEquals(400, p.enterDelayMillis + p.enterDurationMillis)
     }
