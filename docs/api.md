@@ -20,6 +20,7 @@ animation engine.
 | `MotionTokens` | Raw values: durations, reduced durations, transition budgets, springs, easings, scales. |
 | `MotionPreset` | Named intent: Expressive, Smooth, Gentle, Snappy, Emphasized, Standard, Subtle. |
 | `MotionSpec` | The resolved *spatial* (movement, size, shape) and *effects* (alpha, colour) specs of a preset, normal or reduced. |
+| `MotionRole` / `MotionRoleSpec` | Semantic intent (Press, Selection, Enter, Exit, Spatial, Emphasized, Playful, Gesture) resolved to spatial and effects specs; see [Motion roles](#motion-roles). |
 | `MotionScheme` / `LocalMotion` | Ambient default preset (Smooth). Zero configuration needed. |
 | Reduced motion | `LocalReducedMotion` override, else `Settings.Global.ANIMATOR_DURATION_SCALE == 0`. |
 | Hero | A shared element (`heroElement`) or shared bounds (`heroBounds`) between two screens. |
@@ -28,7 +29,8 @@ animation engine.
 
 Rules every helper follows: animations are interruptible and reversible (state targets, `Animatable`,
 transitions; never blocking `delay` chains); touch feedback starts on the down event; visuals may
-continue after input without blocking it; nothing overshoots except the Expressive spring.
+continue after input without blocking it; only spatial springs overshoot (the Expressive preset and
+the Selection, Spatial, Emphasized, Playful and Gesture roles), never alpha, colour or progress.
 
 ## Quick start
 
@@ -93,6 +95,52 @@ Tokens:
 | menu content fade (`Transition.MenuContentFadeFraction`) | first 35 % of the open / close | 100 ms fade |
 | menu item corner and colour morph (`Duration.MenuItemMorph`, `Easing.MenuStandard`) | 200 ms | caller's choice |
 | disclosure indicator springs (`Spring.Disclosure*`) | open 650 / 0.94, close 420 / 1.0 | snaps |
+| role springs (`Spring.Press*`, `Spatial*`, `Emphasized*`, `Playful*`, `Gesture*`) and `Duration.Exit` (200 ms) | see [Motion roles](#motion-roles) | spatial snaps, effects 100 ms |
+
+## Motion roles
+
+A preset says *how* something moves; a `MotionRole` says *why* it moves. Pick the role from the
+reason a value changes, then take the role's **spatial** spec for offset, scale, size and corner
+radius, or its **effects** spec for alpha, colour and progress (Material's spatial/effects split).
+
+```kotlin
+val press = rememberMotionRole(MotionRole.Press)          // composable, follows isReducedMotion()
+val same = MotionRoleSpec.of(MotionRole.Press, reducedMotion = false)  // pure, cached
+animateDpAsState(target, press.spatial())                   // movement, size, scale, corners
+animateColorAsState(target, rememberMotionRole(MotionRole.Selection).effects())  // never overshoots
+```
+
+| Role | Spatial | Effects | Use for |
+|---|---|---|---|
+| `Press` | spring 4000 / 1.0 (104 ms) | spring 3800 / 1.0 (107 ms) | touch-down and release of cards, tiles, buttons, chips (default of `pressFeedback`) |
+| `Selection` | spring 700 / 0.75 (252 ms, 2.8 % overshoot) | spring 1600 / 1.0 (165 ms) | a control changing state: chips, segments, tabs, switches, shape morphs |
+| `Enter` | tween 300 ms, emphasized decelerate | tween 150 ms, standard decelerate | content appearing: sheets, notices, bars, inserted list items |
+| `Exit` | tween 200 ms, emphasized accelerate | tween 150 ms, standard accelerate | content leaving, removed list items |
+| `Spatial` | spring 500 / 0.85 (276 ms, 0.6 %) | spring 1600 / 1.0 (165 ms) | layout moves: list placement, expand/collapse |
+| `Emphasized` | spring 350 / 0.8 (341 ms, 1.5 %) | spring 800 / 1.0 (234 ms) | large, important surfaces |
+| `Playful` | spring 500 / 0.7 (315 ms, 4.6 %) | spring 1600 / 1.0 (165 ms) | celebratory feedback |
+| `Gesture` | spring 800 / 0.85 (218 ms, 0.6 %) | spring 1600 / 1.0 (165 ms) | settling a value the finger let go of (velocity-friendly) |
+
+Times are how long a unit change takes to settle as Compose computes it (`getDurationNanos`), and
+the overshoot is the peak above the target, both measured by `MotionRolesTest`.
+
+Rules the roles guarantee (pinned by `MotionRolesTest`):
+
+- **Effects never overshoot**, in every role: they are built only from critically damped springs
+  (the damping ratio is not a parameter) or tweens whose easing stays within 0..1.
+- **Only spatial specs overshoot**, moderately (damping 0.7 to 0.85, peak under 6 %). `Press`,
+  `Enter` and `Exit` never overshoot. `spatialOvershoots` tells which do.
+- Press settles in 70 to 120 ms, selection in 150 to 280 ms, spatial/gesture/enter moves in 200 to
+  350 ms; exits are shorter than entrances.
+- **Reduced motion** (`isReducedMotion()`: `LocalReducedMotion`, else
+  `ANIMATOR_DURATION_SCALE == 0`): every spatial spec is `snap()`, every effects spec a 100 ms fade
+  (`ReducedDuration.Short`); with the system scale at 0 Compose also finishes those fades at once.
+
+Role-based overloads: `animateShape(radius, role)` (radius never below zero),
+`ExpandCollapse(visible, role)` (size with the role's spatial spec, fade with its effects spec),
+`MotionDefaults.itemMotion(reduced, placement)` / `rememberItemMotion(placement)` (fade in with
+`Enter` effects, placement with the role's spatial spec at a pixel threshold, fade out with `Exit`
+effects). The preset-based APIs are unchanged.
 
 ## Shared transitions
 
@@ -152,15 +200,15 @@ crossfade. Z axis pops draw the leaving screen on top (`targetContentZIndex = -1
 
 | API | Notes |
 |---|---|
-| `pressFeedback(enabled, pressedScale = 0.96, preset = Snappy, onPressedChange)` | Observes the Initial pass, never consumes, releases on cancel or scroll takeover. |
-| `pressFeedback(interactionSource, pressedScale = 0.96, preset = Snappy)` | Follows the clickable's `PressInteraction` (delayed while a scroll may start, not emitted when a child handles the touch). Use on items of scrolling grids. |
+| `pressFeedback(enabled, pressedScale = 0.96, preset = null, onPressedChange)` | Observes the Initial pass, never consumes, releases on cancel or scroll takeover. `preset = null` uses the `Press` role (critically damped, 104 ms); pass a preset to override. |
+| `pressFeedback(interactionSource, pressedScale = 0.96, preset = null)` | Follows the clickable's `PressInteraction` (delayed while a scroll may start, not emitted when a child handles the touch). Use on items of scrolling grids. |
 | `popOnChange(key, peakScale = 1.2)` | Skips the first composition; interrupted by a new change; no-op when reduced. |
 | `AnimatedSelection` | Crossfade + 0.8 scale between two contents; fade only when reduced. |
-| `ExpandCollapse` | `AnimatedVisibility` with expand/shrink and fade. |
-| `animateShape(radius)` | Animated `RoundedCornerShape`. |
+| `ExpandCollapse`, `ExpandCollapse(visible, role)` | `AnimatedVisibility` with expand/shrink and fade. |
+| `animateShape(radius)`, `animateShape(radius, role)` | Animated `RoundedCornerShape`. |
 | `animateProgress(target)` | Smooths determinate progress (Gentle effects). |
 | `animateEffect(target)` | Float effects (rotation, alpha). |
-| `MotionDefaults.itemPlacementSpec`, `rememberItemMotion()`, `LazyItemScope.motionItem()` | `animateItem` presets for lists and grids. |
+| `MotionDefaults.itemPlacementSpec`, `rememberItemMotion()`, `rememberItemMotion(placement)`, `LazyItemScope.motionItem()` | `animateItem` presets for lists and grids (the role overload: see [Motion roles](#motion-roles)). |
 | `MotionStagger.delayMillis`, `Modifier.staggerReveal` | Last item starts after 160 ms; fades in 150 ms; interruptible. |
 | `ShimmerHost`, `Modifier.shimmer`, `SkeletonCrossfade` | See performance notes. |
 | `rememberAnchoredReveal(expanded)`, `Modifier.anchoredReveal(state, fromTop, clipShape)` | Menu / dropdown / popover panel: eased opacity, scale 0.8 to 1 from the anchor edge, clip reveal from the anchor side, early content fade (`state.contentAlpha`). Keep the popup composed while `state.isVisible`. Interruptible; a 100 ms fade when reduced. |
