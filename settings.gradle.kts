@@ -19,3 +19,9 @@ rootProject.name = "expressive-motion-compose"
 // `io.github.bruno0416`, a consumer's `includeBuild()` substitutes `io.github.bruno0416:motion`.
 include(":motion")
 project(":motion").projectDir = file("library")
+
+// Development-only demo app (never published).
+include(":playground")
+
+// Macrobenchmarks of the playground (run on a device only).
+include(":benchmarks")
