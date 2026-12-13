@@ -69,9 +69,12 @@ public class AnchoredRevealState internal constructor() {
      * Whether the surface must stay composed: it is open or opening, or it is still closing. Compose
      * the popup (or overlay) only while this is `true`.
      */
-    public val isVisible: Boolean get() = expanded || panel.value > 0f || panel.isRunning
+    public val isVisible: Boolean get() = AnchoredRevealMath.isVisible(expanded, panel.value)
 
     internal suspend fun animateTo(expanded: Boolean, reduced: Boolean): Unit = coroutineScope {
+        // Nothing to animate (a closed surface composed for the first time): starting a 0 -> 0
+        // animation would only mark the state as running.
+        if (AnchoredRevealMath.isAtRest(expanded, panel.value, clip.value, content.value)) return@coroutineScope
         val target = if (expanded) 1f else 0f
         launch { panel.animateTo(target, AnchoredRevealMath.panelSpec(expanded, reduced, panel.value)) }
         launch { content.animateTo(target, AnchoredRevealMath.contentSpec(expanded, reduced, content.value)) }
@@ -154,6 +157,20 @@ private const val DisclosureOpenDegrees: Float = 180f
 
 /** Pure maths of [anchoredReveal] and [animateDisclosureRotation], unit-tested on the JVM. */
 internal object AnchoredRevealMath {
+
+    /**
+     * Whether the surface must stay composed: requested open, or not yet fully closed. The panel
+     * eases with tweens that never leave 0..1, so `panel > 0` covers the whole closing animation; a
+     * closed panel at rest is never visible, even while a no-op animation runs (a focusable popup
+     * composed for a frame steals window focus and aborts a system back gesture in progress).
+     */
+    fun isVisible(expanded: Boolean, panel: Float): Boolean = expanded || panel > 0f
+
+    /** Whether the three animated values already sit at the target of [expanded]. */
+    fun isAtRest(expanded: Boolean, panel: Float, clip: Float, content: Float): Boolean {
+        val target = if (expanded) 1f else 0f
+        return panel == target && clip == target && content == target
+    }
 
     /** Panel scale for an eased [progress]: [MotionTokens.Scale.MenuCollapsed] to 1. */
     fun scale(progress: Float): Float {

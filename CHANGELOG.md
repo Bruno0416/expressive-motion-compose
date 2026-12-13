@@ -34,6 +34,14 @@ All notable changes to `io.github.bruno0416:motion` are documented here. The for
   instead of the Snappy preset (1600 / 1.0, about 165 ms); `preset` is now nullable (`null` = the
   role) and still overrides it. Binary compatible (same JVM signature).
 
+### Fixed
+
+- `AnchoredRevealState.isVisible` no longer reports a closed panel at rest as visible. A freshly
+  composed closed state ran a 0 -> 0 animation and `isRunning` made it "visible" for a frame, so a
+  host composed a focusable popup that took window focus: on Android 13+ a system back gesture in
+  progress was then aborted (slow and held predictive back gestures did nothing). A request for the
+  state already at rest no longer starts an animation.
+
 ## [0.1.0] - not released yet
 
 First standalone version, extracted from the application that originally hosted it. The public API

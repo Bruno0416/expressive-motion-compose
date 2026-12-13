@@ -27,6 +27,25 @@ class AnchoredRevealMathTest {
     }
 
     @Test
+    fun aClosedPanelAtRestIsNeverVisibleEvenWhileANoOpAnimationRuns() {
+        // Regression: a freshly composed closed menu ran a 0 -> 0 animation, `isRunning` made it
+        // "visible" for a frame, and the host composed a focusable popup that stole window focus
+        // (an Android system back gesture in progress was then aborted).
+        assertTrue(!AnchoredRevealMath.isVisible(expanded = false, panel = 0f), "closed at rest")
+        assertTrue(AnchoredRevealMath.isVisible(expanded = true, panel = 0f), "opening from rest")
+        assertTrue(AnchoredRevealMath.isVisible(expanded = false, panel = 0.01f), "still closing")
+        assertTrue(AnchoredRevealMath.isVisible(expanded = false, panel = 1f), "closing from open")
+    }
+
+    @Test
+    fun aRequestForTheStateAlreadyAtRestNeedsNoAnimation() {
+        assertTrue(AnchoredRevealMath.isAtRest(expanded = false, panel = 0f, clip = 0f, content = 0f))
+        assertTrue(AnchoredRevealMath.isAtRest(expanded = true, panel = 1f, clip = 1f, content = 1f))
+        assertTrue(!AnchoredRevealMath.isAtRest(expanded = false, panel = 0f, clip = 0.2f, content = 0f))
+        assertTrue(!AnchoredRevealMath.isAtRest(expanded = true, panel = 0f, clip = 0f, content = 0f))
+    }
+
+    @Test
     fun enterIsFastFirstAndExitIsSlowFirst() {
         assertTrue(MotionTokens.Easing.MenuEnter.transform(0.25f) > 0.6f)
         assertTrue(MotionTokens.Easing.MenuExit.transform(0.25f) < 0.1f)
