@@ -6,7 +6,7 @@ All notable changes to `io.github.bruno0416:motion` are documented here. The for
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-14
 
 First public version, licensed under Apache-2.0. The library was extracted from the application
 that originally hosted it; the public API is identical to the code it was extracted from (verified
