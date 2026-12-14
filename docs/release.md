@@ -7,7 +7,8 @@ While the version is `0.x`, a minor bump may break the API; every break is visib
 
 There is **no publication to Maven Central or any other repository**. A release is a reviewed
 GitHub release with the AAR, its ABI dump, checksums and metadata attached; consumers use a
-composite build or a pinned submodule.
+composite build of a git checkout pinned to a commit or tag (a clone or a submodule), as shown in
+the [README](../README.md#integration).
 
 ## Choosing the version
 

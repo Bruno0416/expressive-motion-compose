@@ -8,8 +8,9 @@ CI supply chain.
 
 ## Reporting a vulnerability
 
-Report privately to the repository owner (a GitHub security advisory on this repository, or a
-direct message). Do not open a public issue. Include the affected version or commit, the impact and
+Report privately: use GitHub's private vulnerability reporting on this repository (*Security >
+Report a vulnerability*) when it is available, otherwise e-mail the maintainer at
+brunomcalderonv@gmail.com. Do not open a public issue. Include the affected version or commit, the impact and
 a reproduction if possible. Reports are acknowledged as soon as practical; fixes ship as a patch
 release ([docs/release.md](docs/release.md)).
 

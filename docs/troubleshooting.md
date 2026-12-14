@@ -38,7 +38,7 @@ before `setContent`, or the infinite transition is cancelled by the test policy.
 
 `includeBuild` fails with a message about a plugin requested with different versions when the
 consuming build and this build use different AGP or Kotlin plugin versions. Align
-`gradle/libs.versions.toml` in both (see [README compatibility](../README.md#compatibility)).
+`gradle/libs.versions.toml` in both (see [README compatibility](../README.md#requirements-and-compatibility)).
 
 ## Composite build: the dependency is not substituted
 

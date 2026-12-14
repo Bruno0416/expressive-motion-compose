@@ -1,7 +1,12 @@
 # Contributing
 
-This is a private project. Contributions are by the owner or by invitation; the licence is not
-chosen yet ([LICENSES/README.md](LICENSES/README.md)), so do not reuse the code elsewhere.
+Contributions are welcome. The project is licensed under the [Apache License 2.0](LICENSE); as
+stated in its section 5, any contribution you submit is licensed under the same terms. Only submit
+code you wrote yourself or code whose licence is compatible with Apache-2.0, and keep its original
+notices ([LICENSES/README.md](LICENSES/README.md)). New Kotlin, Gradle and script files start with
+the SPDX header used by the existing files.
+
+For a larger change, open an issue first so the API and scope can be agreed before you write it.
 
 ## Setup
 
@@ -13,7 +18,7 @@ chosen yet ([LICENSES/README.md](LICENSES/README.md)), so do not reuse the code 
 
 ## Workflow
 
-1. Branch from `candidate`: `feature/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`.
+1. Fork the repository (outside contributors) and branch from `candidate`: `feature/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`.
 2. Make the change with tests ([docs/testing.md](docs/testing.md)) and docs updated in the same
    change. Public API changes: `./gradlew :motion:apiDump`, review, CHANGELOG entry.
 3. Run `scripts/preflight.sh` (and `--device` when touching composables, heroes, predictive back or
