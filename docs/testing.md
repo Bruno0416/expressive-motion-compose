@@ -17,6 +17,7 @@ All of them test pure code: no Robolectric, no Compose runtime, deterministic.
 |---|---|
 | `MotionSpecTest` | token table, spring presets, duration presets, reduced springs (critically damped, at least 1400), reduced durations, effects never overshoot, caching, `MotionScheme`, animator scale to reduced motion |
 | `HeroAndStaggerTest` | chained hero phases (150 + 200 ms), image hero 400 ms, reduced hero crossfade, stagger budget and edge cases, fade-through split |
+| `MotionRolesTest` | motion roles: effects never overshoot in any role (sampled, critically damped springs), only spatial springs overshoot and only moderately (damping 0.7 to 0.85, peak under 6 %), press 70 to 120 ms, selection 150 to 280 ms, spatial/gesture/enter 200 to 350 ms, exit shorter than enter with emphasized curves, reduced motion snaps spatial specs and shortens effects to 100 ms, caching, role-based item motion |
 | `SelectionMotionTest` | selection position and clamping, per-segment weight, indicator span at rest, translation only without stretch, stretch in both directions, monotonic edges, reduced selection springs |
 | `SharedImageFlightMathTest` | flight geometry (identity, crop to tile, centring, proportional progress, monotonic clip, clamping, no-target fallback, crossfade); release continuation (`afterRelease`) and peek handoff (`handoff`): cancellation and reversal maths |
 | `SharedImageRegistryTest` | anchor ownership when tiles re-enter composition |

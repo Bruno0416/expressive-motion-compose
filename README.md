@@ -195,7 +195,7 @@ in a draw block.
 ### Everyday helpers
 
 ```kotlin
-Modifier.pressFeedback()                                  // scale 0.96 on touch down, spring back
+Modifier.pressFeedback()                                  // scale 0.96 on touch down, Press role spring back
 Modifier.pressFeedback(interactionSource)                 // for items of scrolling grids
 Modifier.popOnChange(isFavourite)                         // short pop when the key changes
 AnimatedSelection(selected, { FilledIcon() }, { OutlinedIcon() })
@@ -236,6 +236,11 @@ public in `MotionTokens`: `Duration`, `ReducedDuration`, `Transition`, `Spring`,
 Material 3 easing curves in `MotionTokens.Easing` (`Standard`, `StandardDecelerate`,
 `StandardAccelerate`, `Emphasized`, `EmphasizedDecelerate`, `EmphasizedAccelerate`). Every token
 and its reduced variant: [docs/presets.md](docs/presets.md).
+
+Semantic roles name *why* a value moves and resolve to the same spatial/effects split:
+`rememberMotionRole(MotionRole.Press)` (also `Selection`, `Enter`, `Exit`, `Spatial`, `Emphasized`,
+`Playful`, `Gesture`). Their effects specs never overshoot; only spatial springs do, moderately.
+Table and guarantees: [docs/api.md](docs/api.md#motion-roles).
 
 ## Customization
 

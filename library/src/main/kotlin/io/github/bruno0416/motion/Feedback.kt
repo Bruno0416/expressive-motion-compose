@@ -4,6 +4,7 @@
 package io.github.bruno0416.motion
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.InteractionSource
@@ -31,17 +32,19 @@ import kotlinx.coroutines.launch
  * working. The animation is an interruptible spring and is skipped under reduced motion (the callback
  * still fires).
  *
+ * @param preset the spring to use instead of the default, the spatial spec of [MotionRole.Press]
+ *   (critically damped, about 105 ms).
  * @param onPressedChange called when the pressed state changes, for state mirroring and tests.
  */
 @Composable
 public fun Modifier.pressFeedback(
     enabled: Boolean = true,
     pressedScale: Float = MotionTokens.Scale.Pressed,
-    preset: MotionPreset = MotionPreset.Snappy,
+    preset: MotionPreset? = null,
     onPressedChange: ((Boolean) -> Unit)? = null,
 ): Modifier {
     val reduced = isReducedMotion()
-    val spec = rememberMotionSpec(preset)
+    val spec = rememberPressSpec(preset)
     val scale = remember { Animatable(1f) }
     val currentSpec by rememberUpdatedState(spec)
     val callback by rememberUpdatedState(onPressedChange)
@@ -53,14 +56,14 @@ public fun Modifier.pressFeedback(
               awaitEachGesture {
                 awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                 callback?.invoke(true)
-                if (!reduced) scope.launch { scale.animateTo(pressedScale, currentSpec.spatial()) }
+                if (!reduced) scope.launch { scale.animateTo(pressedScale, currentSpec) }
                 do {
                     val event = awaitPointerEvent(PointerEventPass.Final)
                     val stolen = event.changes.fastAny { it.isConsumed && it.positionChanged() }
                     val pressed = event.changes.fastAny { it.pressed && !it.changedToUp() }
                 } while (pressed && !stolen)
                 callback?.invoke(false)
-                scope.launch { scale.animateTo(1f, currentSpec.spatial()) }
+                scope.launch { scale.animateTo(1f, currentSpec) }
               }
             }
         }
@@ -77,24 +80,41 @@ public fun Modifier.pressFeedback(
  * when a child (an icon button on the element) handles the touch. Use it on items of scrolling
  * grids, so starting a scroll does not flash the item under the finger. Skipped under reduced
  * motion.
+ *
+ * @param preset the spring to use instead of the default, the spatial spec of [MotionRole.Press].
  */
 @Composable
 public fun Modifier.pressFeedback(
     interactionSource: InteractionSource,
     pressedScale: Float = MotionTokens.Scale.Pressed,
-    preset: MotionPreset = MotionPreset.Snappy,
+    preset: MotionPreset? = null,
 ): Modifier {
     val reduced = isReducedMotion()
-    val spec = rememberMotionSpec(preset)
+    val spec = rememberPressSpec(preset)
+    val currentSpec by rememberUpdatedState(spec)
     val pressed by interactionSource.collectIsPressedAsState()
     val scale = remember { Animatable(1f) }
     LaunchedEffect(pressed, reduced) {
-        scale.animateTo(if (pressed && !reduced) pressedScale else 1f, spec.spatial())
+        scale.animateTo(if (pressed && !reduced) pressedScale else 1f, currentSpec)
     }
     return this.graphicsLayer {
         val s = scale.value
         scaleX = s
         scaleY = s
+    }
+}
+
+/** Spatial spec of a press: [preset] when given, otherwise [MotionRole.Press]; remembered. */
+@Composable
+private fun rememberPressSpec(preset: MotionPreset?): FiniteAnimationSpec<Float> {
+    val reduced = isReducedMotion()
+    val scheme = LocalMotion.current
+    return remember(preset, reduced, scheme) {
+        if (preset == null) {
+            MotionRoleSpec.of(MotionRole.Press, reduced).spatial()
+        } else {
+            scheme.spec(preset, reduced).spatial()
+        }
     }
 }
 

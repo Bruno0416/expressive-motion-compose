@@ -125,6 +125,39 @@ public fun animateShape(targetRadius: Dp, preset: MotionPreset = MotionPreset.Sm
 }
 
 /**
+ * Animates the corner radius of a rounded shape towards [targetRadius] with the spatial spec of
+ * [role] (usually [MotionRole.Selection] for a control changing state). The radius may overshoot
+ * slightly with the role's spring but never drops below zero.
+ */
+@Composable
+public fun animateShape(targetRadius: Dp, role: MotionRole): RoundedCornerShape {
+    val spec = rememberMotionRole(role)
+    val radius by animateDpAsState(targetRadius.coerceAtLeast(0.dp), spec.spatial(), label = "animateShape")
+    return RoundedCornerShape(radius.coerceAtLeast(0.dp))
+}
+
+/**
+ * [ExpandCollapse] driven by a [MotionRole]: the size follows the role's spatial spec (for example
+ * [MotionRole.Spatial]) and the fade its effects spec, so the content opacity never overshoots.
+ * Interruptible; under reduced motion the size snaps and the content fades briefly.
+ */
+@Composable
+public fun ExpandCollapse(
+    visible: Boolean,
+    role: MotionRole,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val spec = rememberMotionRole(role)
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = expandVertically(spec.spatial(IntSize.VisibilityThreshold)) + fadeIn(spec.effects()),
+        exit = shrinkVertically(spec.spatial(IntSize.VisibilityThreshold)) + fadeOut(spec.effects()),
+    ) { content() }
+}
+
+/**
  * Animates a [Float] value (alpha, rotation, scale...) with the effects spec of [preset].
  */
 @Composable
