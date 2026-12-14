@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bruno0416
+# SPDX-License-Identifier: Apache-2.0
 # Runs every CI check locally, in the same order as .github/workflows/ci.yml, and prints a
 # PASS/FAIL line per check. Exit code 0 only when every check passes.
 #

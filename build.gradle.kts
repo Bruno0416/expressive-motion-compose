@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Bruno0416
+// SPDX-License-Identifier: Apache-2.0
+
 // kotlin-metadata-jvm (same version as the Kotlin compiler, so it reads the current metadata) is
 // what the binary-compatibility-validator library needs to tell Kotlin visibility apart.
 buildscript {

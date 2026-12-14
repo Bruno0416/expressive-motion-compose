@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bruno0416
+# SPDX-License-Identifier: Apache-2.0
 # Fails if the repository references the application it was extracted from, or depends on another
 # private library of the owner. The library must stay independent of any consuming app.
 set -euo pipefail

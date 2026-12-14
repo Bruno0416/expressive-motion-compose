@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bruno0416
+# SPDX-License-Identifier: Apache-2.0
 """Checks that every relative link in the repository's Markdown files resolves.
 
 A link to a file must point to an existing file or directory; a link with an anchor

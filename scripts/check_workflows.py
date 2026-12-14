@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bruno0416
+# SPDX-License-Identifier: Apache-2.0
 """Static checks of .github/workflows/*.yml (needs PyYAML).
 
 - every file parses as YAML;

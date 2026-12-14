@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Bruno0416
+// SPDX-License-Identifier: Apache-2.0
+
 package io.github.bruno0416.motion.playground
 
 import androidx.compose.animation.AnimatedContent
