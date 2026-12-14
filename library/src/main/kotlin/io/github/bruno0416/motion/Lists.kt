@@ -45,6 +45,19 @@ public object MotionDefaults {
     public fun itemPlacementSpec(reducedMotion: Boolean): FiniteAnimationSpec<IntOffset> =
         MotionSpec.of(MotionPreset.Smooth, reducedMotion).spatial(IntOffset.VisibilityThreshold)
 
+    /**
+     * Item specs built from motion roles: an inserted item fades in with the effects spec of
+     * [MotionRole.Enter], a moved item travels with the spatial spec of [placement] (a pixel
+     * threshold; [MotionRole.Spatial] gives a barely visible overshoot) and a removed item fades out
+     * with the effects spec of [MotionRole.Exit]. Fades never overshoot; under reduced motion the
+     * placement snaps and the fades are short.
+     */
+    public fun itemMotion(reducedMotion: Boolean, placement: MotionRole): ItemMotion = ItemMotion(
+        fadeIn = MotionRoleSpec.of(MotionRole.Enter, reducedMotion).effects(),
+        placement = MotionRoleSpec.of(placement, reducedMotion).spatial(IntOffset.VisibilityThreshold),
+        fadeOut = MotionRoleSpec.of(MotionRole.Exit, reducedMotion).effects(),
+    )
+
     /** The three item specs for the given reduced-motion decision. */
     public fun itemMotion(reducedMotion: Boolean): ItemMotion {
         val spec = MotionSpec.of(MotionPreset.Smooth, reducedMotion)
@@ -61,6 +74,16 @@ public object MotionDefaults {
 public fun rememberItemMotion(): ItemMotion {
     val reduced = isReducedMotion()
     return remember(reduced) { MotionDefaults.itemMotion(reduced) }
+}
+
+/**
+ * Role-based item specs ([MotionDefaults.itemMotion] with [placement]) for the current reduced-motion
+ * decision, remembered.
+ */
+@Composable
+public fun rememberItemMotion(placement: MotionRole): ItemMotion {
+    val reduced = isReducedMotion()
+    return remember(reduced, placement) { MotionDefaults.itemMotion(reduced, placement) }
 }
 
 /** `animateItem` with the library defaults, for `LazyColumn`/`LazyRow` items. */
